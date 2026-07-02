@@ -1,0 +1,6 @@
+{
+  "name": "University Academic Management System",
+  "description": "A complete production-level university academic management system with role-based access control, attendance tracking, and study materials management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

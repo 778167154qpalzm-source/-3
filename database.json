@@ -1,0 +1,204 @@
+{
+  "students": [
+    {
+      "id": "STU001",
+      "fullName": "Amara Okoye",
+      "countryCode": "NG",
+      "countryName": "Nigeria",
+      "phoneNumber": "+2348012345678",
+      "department": "Information Technology",
+      "academicYear": "Year 3",
+      "loginCode": "STU123",
+      "status": "Active",
+      "isRepresentative": false,
+      "photo": "",
+      "createdDate": "2026-01-10T08:30:00Z"
+    },
+    {
+      "id": "STU002",
+      "fullName": "Marcus Vance",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "phoneNumber": "+44123456789",
+      "department": "Information Technology",
+      "academicYear": "Year 3",
+      "loginCode": "REP123",
+      "status": "Active",
+      "isRepresentative": true,
+      "photo": "",
+      "createdDate": "2026-01-12T09:15:00Z"
+    },
+    {
+      "id": "STU003",
+      "fullName": "Elena Rostova",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "phoneNumber": "+1987654321",
+      "department": "Medical Assistant",
+      "academicYear": "Year 2",
+      "loginCode": "STU456",
+      "status": "Active",
+      "isRepresentative": false,
+      "photo": "",
+      "createdDate": "2026-01-15T10:00:00Z"
+    },
+    {
+      "id": "STU004",
+      "fullName": "Ahmed Al-Mansoor",
+      "countryCode": "AE",
+      "countryName": "United Arab Emirates",
+      "phoneNumber": "+971501234567",
+      "department": "Pharmacy",
+      "academicYear": "Year 4",
+      "loginCode": "STU789",
+      "status": "Active",
+      "isRepresentative": false,
+      "photo": "",
+      "createdDate": "2026-01-18T14:20:00Z"
+    },
+    {
+      "id": "STU005",
+      "fullName": "Yuki Tanaka",
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "phoneNumber": "+819012345678",
+      "department": "Accounting",
+      "academicYear": "Year 1",
+      "loginCode": "STU111",
+      "status": "Inactive",
+      "isRepresentative": false,
+      "photo": "",
+      "createdDate": "2026-01-20T11:45:00Z"
+    }
+  ],
+  "administrators": [
+    {
+      "id": "ADM001",
+      "fullName": "Dr. Sarah Jenkins",
+      "countryCode": "US",
+      "countryName": "United States",
+      "phoneNumber": "+1234567890",
+      "loginCode": "ADMIN123",
+      "role": "Administrator",
+      "createdDate": "2025-12-01T08:00:00Z"
+    }
+  ],
+  "materials": [
+    {
+      "id": "MAT001",
+      "title": "Advanced Data Structures & Algorithms Syllabus",
+      "fileType": "PDF",
+      "fileName": "data_structures_syllabus.pdf",
+      "fileSize": "1.2 MB",
+      "department": "Information Technology",
+      "academicYear": "Year 3",
+      "uploadedBy": "Dr. Sarah Jenkins",
+      "uploadedDate": "2026-02-01T10:00:00Z"
+    },
+    {
+      "id": "MAT002",
+      "title": "Introduction to Clinical Anatomy",
+      "fileType": "PPTX",
+      "fileName": "clinical_anatomy_intro.pptx",
+      "fileSize": "4.5 MB",
+      "department": "Medical Assistant",
+      "academicYear": "Year 2",
+      "uploadedBy": "Dr. Sarah Jenkins",
+      "uploadedDate": "2026-02-05T11:30:00Z"
+    },
+    {
+      "id": "MAT003",
+      "title": "Principles of Financial Accounting",
+      "fileType": "DOCX",
+      "fileName": "financial_accounting_principles.docx",
+      "fileSize": "850 KB",
+      "department": "Accounting",
+      "academicYear": "Year 1",
+      "uploadedBy": "Dr. Sarah Jenkins",
+      "uploadedDate": "2026-02-10T09:00:00Z"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "ATT001",
+      "date": "2026-07-01",
+      "department": "Information Technology",
+      "academicYear": "Year 3",
+      "records": [
+        {
+          "studentId": "STU001",
+          "status": "Present"
+        },
+        {
+          "studentId": "STU002",
+          "status": "Present"
+        }
+      ],
+      "submittedBy": "Marcus Vance",
+      "submittedDate": "2026-07-01T09:30:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "NOT001",
+      "title": "End of Semester Registration Deadline",
+      "content": "Please ensure all academic registrations for the upcoming semester are submitted before July 15th. Late registrations will incur a penalty fee.",
+      "createdBy": "Dr. Sarah Jenkins",
+      "createdDate": "2026-06-25T08:00:00Z",
+      "department": "All",
+      "academicYear": "All"
+    },
+    {
+      "id": "NOT002",
+      "title": "Special Workshop: AI in Healthcare",
+      "content": "An exclusive seminar on Artificial Intelligence applications in Pharmacology and Medical Assisting. Mandatory for Pharmacy and Medical Assistant students.",
+      "createdBy": "Dr. Sarah Jenkins",
+      "createdDate": "2026-06-28T10:00:00Z",
+      "department": "Medical Assistant",
+      "academicYear": "Year 2"
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT005",
+      "user": "Dr. Sarah Jenkins",
+      "role": "Administrator",
+      "action": "Logged into system",
+      "timestamp": "2026-07-01T20:56:19.809Z"
+    },
+    {
+      "id": "ACT004",
+      "user": "Dr. Sarah Jenkins",
+      "role": "Administrator",
+      "action": "Logged into system",
+      "timestamp": "2026-07-01T20:55:50.377Z"
+    },
+    {
+      "id": "ACT003",
+      "user": "Dr. Sarah Jenkins",
+      "role": "Administrator",
+      "action": "Logged into system",
+      "timestamp": "2026-07-01T20:55:49.692Z"
+    },
+    {
+      "id": "ACT001",
+      "user": "Dr. Sarah Jenkins",
+      "role": "Administrator",
+      "action": "Created student profile for Yuki Tanaka",
+      "timestamp": "2026-01-20T11:45:00Z"
+    },
+    {
+      "id": "ACT002",
+      "user": "Marcus Vance",
+      "role": "Class Representative",
+      "action": "Submitted today's attendance for Information Technology - Year 3",
+      "timestamp": "2026-07-01T09:30:00Z"
+    }
+  ],
+  "settings": {
+    "universityName": "National Institute",
+    "activeSemester": "Summer Semester 2026",
+    "allowSelfUpdate": true,
+    "systemStatus": "Online"
+  }
+}

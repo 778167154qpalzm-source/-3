@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Institute Portal - Dashboard</title>
+  <!-- Stylesheets -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="/assets/css/style.css" rel="stylesheet">
+  <link href="/assets/css/dashboard.css" rel="stylesheet">
+  <link href="/assets/css/forms.css" rel="stylesheet">
+  <link href="/assets/css/animations.css" rel="stylesheet">
+  <link href="/assets/css/responsive.css" rel="stylesheet">
+</head>
+<body class="animate-fade-in">
+
+  <!-- Spinner Overlay -->
+  <div id="loading-overlay">
+    <div class="spinner-portal"></div>
+    <span class="mt-3 text-muted" style="font-size:0.9rem; font-weight:500;">Aggregating telemetry parameters...</span>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar (Injected dynamically) -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Navbar (Injected dynamically) -->
+      <div id="navbar-container"></div>
+
+      <!-- Content Area -->
+      <main class="content-body">
+        
+        <!-- Welcome banner -->
+        <div class="glass-card p-4 mb-4 d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div>
+            <h2 class="font-weight-700 text-secondary mb-1" style="font-size:1.6rem;">Welcome back to National Institute Portal</h2>
+            <p class="text-muted mb-0" style="font-size:0.9rem;">Review university analytical logs, materials directories, and academic attendance logs.</p>
+          </div>
+          <div class="system-status-indicator" id="system-status-indicator">
+            <i class="fa-solid fa-circle-dot animate-pulse"></i>
+            <span>System State: Live Connection</span>
+          </div>
+        </div>
+
+        <!-- Metric Widgets Bento Grid -->
+        <section class="metrics-grid">
+          <!-- Widget 1: Students -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-value text-secondary" id="metric-students-count">0</div>
+              <div class="metric-label">Total Students</div>
+            </div>
+            <div class="metric-icon-box bg-primary-soft">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+          </div>
+          <!-- Widget 2: Syllabus -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-value text-secondary" id="metric-materials-count">0</div>
+              <div class="metric-label">Course Syllabi</div>
+            </div>
+            <div class="metric-icon-box bg-success-soft">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+          </div>
+          <!-- Widget 3: Reps -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-value text-secondary" id="metric-reps-count">0</div>
+              <div class="metric-label">Assigned Reps</div>
+            </div>
+            <div class="metric-icon-box bg-warning-soft">
+              <i class="fa-solid fa-award"></i>
+            </div>
+          </div>
+          <!-- Widget 4: Attendance -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-value text-secondary" id="metric-attendance-today">N/A</div>
+              <div class="metric-label">Today's Attendance</div>
+            </div>
+            <div class="metric-icon-box bg-danger-soft">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts & Activity Split Grid -->
+        <div class="row g-4 mb-4">
+          <!-- Left Main Column (Charts and Student Lists) -->
+          <div class="col-xl-8 col-lg-7">
+            <!-- Department Graph Card -->
+            <div class="glass-card p-4 mb-4">
+              <h5 class="font-weight-700 text-secondary mb-3">Academic Department Distribution</h5>
+              <div style="position: relative; height: 200px; width: 100%;">
+                <canvas id="deptChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Recent Students Table -->
+            <div class="glass-card p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                <h5 class="font-weight-700 text-secondary m-0">Recent Admissions</h5>
+                <a href="/pages/students.html" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2">
+                  <span>View Student Register</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="modern-table text-nowrap">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Department</th>
+                      <th>Academic Year</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-students-list">
+                    <!-- Loaded dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar Column (Memos and files) -->
+          <div class="col-xl-4 col-lg-5">
+            <!-- Recent Announcements -->
+            <div class="glass-card p-4 mb-4">
+              <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                <h5 class="font-weight-700 text-secondary m-0">University Announcements</h5>
+                <a href="/pages/notifications.html" class="btn btn-sm btn-outline-secondary">All Board</a>
+              </div>
+              <div class="list-group list-group-flush" id="recent-materials-list">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+
+            <!-- System Audit Activities (Admins Only) -->
+            <div class="glass-card p-4" id="recent-activities-section">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="font-weight-700 text-secondary m-0">System Audit Logs</h5>
+                <i class="fa-solid fa-shield-halved text-muted" title="Authorized log summaries"></i>
+              </div>
+              <ul class="list-group list-group-flush" id="recent-activities-list">
+                <!-- Loaded dynamically -->
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/dashboard.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Setup session check. Will callback window.onSessionLoaded
+      window.Auth.checkSession("dashboard");
+
+      window.onSessionLoaded = (user) => {
+        // Initialize dashboard charts and values
+        window.Dashboard.init(user);
+      };
+    });
+  </script>
+</body>
+</html>

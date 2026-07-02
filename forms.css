@@ -1,0 +1,227 @@
+/* Styled Form Controls */
+.form-group-custom {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.form-label-custom {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  display: block;
+  transition: color 0.2s;
+}
+
+.form-group-custom:focus-within .form-label-custom {
+  color: var(--primary);
+}
+
+.form-control-custom {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: var(--cards);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.95rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control-custom:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-control-custom::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+/* Custom Input with Icons */
+.input-with-icon {
+  position: relative;
+}
+
+.input-with-icon .input-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.input-with-icon .form-control-custom {
+  padding-left: 2.75rem;
+}
+
+/* Custom Checkbox/Switch */
+.form-switch-custom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.form-switch-custom input {
+  display: none;
+}
+
+.switch-slider {
+  width: 44px;
+  height: 24px;
+  background-color: var(--border);
+  border-radius: 50px;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-switch-custom input:checked + .switch-slider {
+  background-color: var(--success);
+}
+
+.form-switch-custom input:checked + .switch-slider::before {
+  transform: translateX(20px);
+}
+
+/* Country Selector + Flag layout styling */
+.country-selector-container {
+  display: flex;
+  gap: 8px;
+}
+
+.flag-icon-container {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cards);
+  font-size: 1.5rem;
+}
+
+/* File Upload Styling Drag and Drop */
+.file-upload-dragbox {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background-color: rgba(248, 250, 252, 0.4);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+[data-theme="dark"] .file-upload-dragbox {
+  background-color: rgba(30, 41, 59, 0.4);
+}
+
+.file-upload-dragbox:hover,
+.file-upload-dragbox.dragover {
+  border-color: var(--primary);
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+.upload-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: rgba(37, 99, 235, 0.1);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 1rem;
+}
+
+/* Avatar Photo Upload Frame */
+.photo-uploader-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  background-color: var(--background);
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto 1.5rem;
+  cursor: pointer;
+}
+
+.photo-uploader-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-uploader-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.photo-uploader-circle:hover .photo-uploader-overlay {
+  opacity: 1;
+}
+
+/* Search Bar with button */
+.search-bar-custom {
+  display: flex;
+  background-color: var(--cards);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-bar-custom input {
+  border: none;
+  padding: 0.5rem 1rem;
+  flex-grow: 1;
+  background-color: transparent;
+  color: var(--text);
+}
+
+.search-bar-custom input:focus {
+  outline: none;
+}
+
+.search-bar-custom button {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  transition: background-color 0.2s;
+}
+
+.search-bar-custom button:hover {
+  background-color: var(--primary-hover);
+}

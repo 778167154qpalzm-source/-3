@@ -1,0 +1,108 @@
+/* Responsive Media Queries */
+
+/* Tablet & Smaller Screens */
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.show {
+    transform: translateX(0);
+  }
+  
+  .main-wrapper {
+    margin-left: 0 !important;
+  }
+  
+  .top-navbar {
+    padding: 0 1rem;
+  }
+  
+  .hamburger-btn {
+    display: block !important;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Screens */
+@media (max-width: 575.98px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .top-navbar {
+    height: 60px;
+  }
+  
+  .page-title {
+    font-size: 1.1rem;
+  }
+  
+  .content-body {
+    padding: 1rem;
+  }
+  
+  .nav-actions {
+    gap: 0.75rem;
+  }
+  
+  .modern-table th, 
+  .modern-table td {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .btn-primary-custom {
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Hamburger button (hidden on desktop) */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+}
+
+.hamburger-btn:hover {
+  background-color: var(--border);
+}
+
+/* Sidebar overlay on mobile */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 95;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.sidebar-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ultra-wide Screen Constraint */
+@media (min-width: 1600px) {
+  .content-body {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
